@@ -1,0 +1,85 @@
+[{
+  "_id": {
+    "$oid": "68d64a13d630aed12a7b1b3b"
+  },
+  "email": "abhi@gmail.com",
+  "passwordHash": "$2b$10$eV5VElJ5C7whbfH.rxLDDOAM8cATmi/b8a7Tsc/fkOijH.I6.u8hK",
+  "name": "Abhishek Padsala",
+  "isAdmin": false,
+  "isBlocked": false,
+  "createdAt": {
+    "$date": "2025-09-26T08:08:51.310Z"
+  },
+  "updatedAt": {
+    "$date": "2025-09-26T08:08:51.310Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68d64a56d630aed12a7b1b43"
+  },
+  "email": "harshit@gmail.com",
+  "passwordHash": "$2b$10$dMXwH/ZqYwXFHcoRwH1FI.Q2nwuiiUM3gW9L28skFPk890I.jPGNK",
+  "name": "Harshit Kankotiya",
+  "isAdmin": false,
+  "isBlocked": false,
+  "createdAt": {
+    "$date": "2025-09-26T08:09:58.564Z"
+  },
+  "updatedAt": {
+    "$date": "2025-09-26T08:09:58.564Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68d64a91d630aed12a7b1b4b"
+  },
+  "email": "nirav@gmail.com",
+  "passwordHash": "$2b$10$Udze4S5BB4oykSmdXVojGell61NoNN3wIOlkSB1uHqWRDUiBxyHFu",
+  "name": "Nirav thummer",
+  "isAdmin": false,
+  "isBlocked": false,
+  "createdAt": {
+    "$date": "2025-09-26T08:10:57.379Z"
+  },
+  "updatedAt": {
+    "$date": "2025-09-26T08:10:57.379Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "690c665656cdcb6ea8f0f2fd"
+  },
+  "email": "admin@example.com",
+  "passwordHash": "$2b$10$Uc0YeNJVRZXt./CBHBSlTu8N9vRJFEI/NoCt7o2IZl41q2rF82AaG",
+  "name": "Admin",
+  "isAdmin": true,
+  "isBlocked": false,
+  "createdAt": {
+    "$date": "2025-11-06T09:11:50.183Z"
+  },
+  "updatedAt": {
+    "$date": "2025-11-06T09:11:50.183Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "690c6ac217ce457f7c7a1805"
+  },
+  "email": "admin@gmail.com",
+  "passwordHash": "$2b$10$1RUJ0OYKm95YrD19PNzoleZHEQov.ukqHrDKTeUBpxhnqiPuNasWi",
+  "name": "Admin",
+  "isAdmin": true,
+  "isBlocked": false,
+  "createdAt": {
+    "$date": "2025-11-06T09:30:42.414Z"
+  },
+  "updatedAt": {
+    "$date": "2025-11-06T09:30:42.414Z"
+  },
+  "__v": 0
+}]

@@ -1,0 +1,149 @@
+/* ============================================
+   PREMIUM LUXURY ADMIN ORDERS PAGE
+   Obsidian Royal Theme - Black & Champagne Gold
+   ============================================ */
+
+.orders-page {
+  min-height: calc(100vh - 75px);
+  padding: 3rem 2rem;
+  background: radial-gradient(circle at top right, #111111, #000000);
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Page Header */
+.page-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  padding-bottom: 2rem;
+}
+
+.page-title {
+  font-family: 'Playfair Display', 'Cinzel', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: #ffffff;
+  margin: 0 0 1.5rem 0;
+  text-transform: uppercase;
+  text-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+}
+
+.title-divider {
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(135deg, #d4af37, #f5e6b3, #b8860b);
+  margin: 0 auto;
+  border-radius: 2px;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+/* Loading State */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem;
+  color: #cfcfcf;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+
+  p {
+    margin-top: 2rem;
+  }
+}
+
+.luxury-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(212, 175, 55, 0.2);
+  border-top-color: #d4af37;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 6rem 2rem;
+  color: #777777;
+
+  .empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.6;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: #ffffff;
+    margin: 0 0 1rem 0;
+    letter-spacing: 0.05em;
+  }
+
+  p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.125rem;
+    color: #cfcfcf;
+    margin: 0;
+    font-weight: 300;
+  }
+}
+
+/* Orders Container */
+.orders-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .orders-page {
+    padding: 2rem 1rem;
+  }
+
+  .page-header {
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .page-title {
+    font-size: 2rem;
+    letter-spacing: 2px;
+  }
+
+  .title-divider {
+    width: 80px;
+  }
+
+  .orders-container {
+    gap: 1.5rem;
+  }
+}
+
+

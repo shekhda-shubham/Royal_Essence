@@ -1,0 +1,143 @@
+/* Tailwind CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Legacy Dark Luxury Design System (Admin/Client migrated to white theme) */
+:root {
+  --luxury-bg-primary: #0B0B0B;
+  --luxury-bg-secondary: #141414;
+  --luxury-bg-card: #1C1C1C;
+  --luxury-gold: #C8A44B;
+  --luxury-gold-hover: #E0C36A;
+  --luxury-text-primary: #FFFFFF;
+  --luxury-text-secondary: #A0A0A0;
+  --luxury-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Admin Panel - White Premium Executive Theme */
+:root {
+  --admin-bg-main: #F9FAFB;
+  --admin-bg-card: #FFFFFF;
+  --admin-border: #E5E7EB;
+  --admin-accent: #C6A75E;
+  --admin-text-deep: #1F2937;
+  --admin-text-secondary: #6B7280;
+}
+
+/* Client Panel - White Premium Luxury Theme */
+:root {
+  --client-bg-main: #F8F9FB;
+  --client-bg-section: #FFFFFF;
+  --client-bg-card: #FFFFFF;
+  --client-bg-soft: #F3F4F6;
+  --client-border-soft: #E5E7EB;
+  --client-text-primary: #1F2937;
+  --client-text-secondary: #6B7280;
+  --client-text-muted: #9CA3AF;
+  --client-accent-gold: #C6A75E;
+  --client-accent-gold-gradient: linear-gradient(135deg, #D4AF37, #C6A75E);
+}
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', 'Poppins', sans-serif;
+  background:
+    radial-gradient(circle at top center, rgba(198, 167, 94, 0.10), transparent 55%),
+    var(--client-bg-main, #F8F9FB);
+  color: var(--client-text-primary, #1F2937);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  position: relative;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', 'Cinzel', serif;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+/* Utility Classes */
+.luxury-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.luxury-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 18px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+
+.luxury-button {
+  background: var(--client-accent-gold-gradient, linear-gradient(135deg, #D4AF37, #C6A75E));
+  color: #1F2937;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(198, 167, 94, 0.2);
+  transition: all 0.3s ease;
+}
+
+.luxury-button:hover {
+  filter: brightness(1.03);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(198, 167, 94, 0.25);
+}
+
+.luxury-button-outline {
+  background: #FFFFFF;
+  color: #374151;
+  border: 1px solid #E5E7EB;
+  padding: 0.75rem 2rem;
+  border-radius: 999px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.luxury-button-outline:hover {
+  border-color: #C6A75E;
+  color: #C6A75E;
+}
+
+/* Global footer styling for client panel */
+footer {
+  background: #FFFFFF;
+  border-top: 1px solid #E5E7EB;
+  color: #6B7280;
+  padding: 2rem 0;
+  font-family: 'Inter', 'Poppins', sans-serif;
+  font-size: 0.875rem;
+
+  a {
+    color: #9CA3AF;
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: #C6A75E;
+    }
+  }
+}

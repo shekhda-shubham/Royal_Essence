@@ -1,0 +1,184 @@
+<div class="checkout-page">
+  @if (orderPlaced()) {
+    <div class="success-overlay">
+      <div class="success-card">
+        <div class="success-icon">✓</div>
+        <h2>Order Placed Successfully!</h2>
+        <p>
+          @if (selectedPayment() === 'cod') {
+            Your order has been confirmed. Pay when your order arrives.
+          } @else if (paymentStatus() === 'paid') {
+            Payment received! Your order is being processed.
+          } @else {
+            Payment failed, but your order was saved as unpaid.
+          }
+        </p>
+        <p class="redirect-text">Redirecting to your orders...</p>
+      </div>
+    </div>
+  } @else if (cart().length === 0) {
+    <div class="empty-state">
+      <h2>No items to checkout</h2>
+      <button (click)="goBack()">Go to Cart</button>
+    </div>
+  } @else {
+    <div class="checkout-header">
+      <button class="back-btn" (click)="goBack()">← Back to Cart</button>
+      <h1>Checkout</h1>
+    </div>
+
+    <div class="checkout-layout">
+      <!-- Order Items -->
+      <div class="order-items-card">
+        <h3 class="section-title">Order Items</h3>
+        <div class="section-divider"></div>
+        <div class="items-list">
+          @for (item of cart(); track item.id || item._id || $index) {
+            <div class="checkout-item">
+              <img [src]="item.image" [alt]="item.name" class="item-img" />
+              <div class="item-details">
+                <span class="item-name">{{ item.name }}</span>
+                <span class="item-meta">Qty: {{ item.quantity }} × ₹{{ item.price.toFixed(2) }}</span>
+              </div>
+              <span class="item-price">₹{{ (item.price * item.quantity).toFixed(2) }}</span>
+            </div>
+          }
+        </div>
+
+        <h3 class="section-title details-title">Shipping Details</h3>
+        <div class="section-divider"></div>
+        <div class="form-grid">
+          <label class="field">
+            <span>Full Name</span>
+            <input [(ngModel)]="shippingAddress.fullName" type="text" placeholder="Enter your full name" />
+          </label>
+          <label class="field">
+            <span>Phone Number</span>
+            <input [(ngModel)]="shippingAddress.phone" type="text" maxlength="10" placeholder="10-digit mobile number" />
+          </label>
+          <label class="field field-wide">
+            <span>Address</span>
+            <input [(ngModel)]="shippingAddress.addressLine" type="text" placeholder="House no, street, landmark" />
+          </label>
+          <label class="field">
+            <span>City</span>
+            <input [(ngModel)]="shippingAddress.city" type="text" placeholder="City" />
+          </label>
+          <label class="field">
+            <span>State</span>
+            <input [(ngModel)]="shippingAddress.state" type="text" placeholder="State" />
+          </label>
+          <label class="field">
+            <span>Pincode</span>
+            <input [(ngModel)]="shippingAddress.pincode" type="text" maxlength="6" placeholder="6-digit pincode" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Payment & Summary -->
+      <div class="payment-card">
+        <h3 class="section-title">Payment Method</h3>
+        <div class="section-divider"></div>
+
+        <div class="payment-options">
+          <div
+            class="payment-option"
+            [class.selected]="selectedPayment() === 'cod'"
+            (click)="selectPayment('cod')"
+          >
+            <div class="radio-circle">
+              @if (selectedPayment() === 'cod') {
+                <div class="radio-dot"></div>
+              }
+            </div>
+            <div class="payment-info">
+              <span class="payment-label">💵 Cash on Delivery</span>
+              <span class="payment-desc">Pay when your order arrives at your doorstep</span>
+            </div>
+          </div>
+
+          <div
+            class="payment-option"
+            [class.selected]="selectedPayment() === 'online'"
+            (click)="selectPayment('online')"
+          >
+            <div class="radio-circle">
+              @if (selectedPayment() === 'online') {
+                <div class="radio-dot"></div>
+              }
+            </div>
+            <div class="payment-info">
+              <span class="payment-label">💳 Pay Online</span>
+              <span class="payment-desc">Secure payment via UPI, Card, or Net Banking</span>
+            </div>
+          </div>
+        </div>
+
+        @if (selectedPayment() === 'online') {
+          <div class="bank-details">
+            <h4 class="bank-title">Bank Details</h4>
+            <div class="form-grid">
+              <label class="field">
+                <span>Bank Name</span>
+                <input [(ngModel)]="bankDetails.bankName" type="text" placeholder="e.g. SBI" />
+              </label>
+              <label class="field">
+                <span>Account Holder</span>
+                <input [(ngModel)]="bankDetails.accountHolderName" type="text" placeholder="Name as per bank" />
+              </label>
+              <label class="field">
+                <span>Account Number</span>
+                <input [(ngModel)]="bankDetails.accountNumber" type="text" placeholder="Enter account number" />
+              </label>
+              <label class="field">
+                <span>IFSC Code</span>
+                <input [(ngModel)]="bankDetails.ifscCode" type="text" placeholder="e.g. SBIN0001234" />
+              </label>
+            </div>
+          </div>
+        }
+
+        @if (paymentNotice(); as notice) {
+          <div class="payment-notice" [class.notice-success]="notice.type === 'success'" [class.notice-error]="notice.type === 'error'">
+            {{ notice.message }}
+          </div>
+        }
+
+        <div class="summary-section">
+          <div class="summary-divider"></div>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>₹{{ totalPrice().toFixed(2) }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span>Free</span>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <span>₹{{ totalPrice().toFixed(2) }}</span>
+          </div>
+        </div>
+
+        <button
+          class="place-order-btn"
+          [disabled]="isProcessing()"
+          (click)="placeOrder()"
+        >
+          @if (isProcessing()) {
+            <span class="btn-content">
+              <span class="spinner"></span>
+              <span>Placing Order...</span>
+            </span>
+          } @else {
+            @if (selectedPayment() === 'cod') {
+              Place Order (Cash on Delivery)
+            } @else {
+              Pay ₹{{ totalPrice().toFixed(2) }} Now
+            }
+          }
+        </button>
+      </div>
+    </div>
+  }
+</div>

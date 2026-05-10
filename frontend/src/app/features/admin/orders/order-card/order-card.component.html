@@ -1,0 +1,107 @@
+<div class="order-card">
+  <!-- Order Header -->
+  <div class="order-header">
+    <div class="order-header-left">
+      <div class="order-id">Order #{{ order._id.slice(-8).toUpperCase() }}</div>
+      <div class="customer-info">
+        <div class="customer-name">{{ order.userName || 'Guest' }}</div>
+        <div class="customer-email">{{ order.userEmail || '—' }}</div>
+      </div>
+      <div class="order-date">{{ formatDate(order.createdAt) }}</div>
+    </div>
+
+    <div class="order-header-right">
+      <div class="order-total">
+        {{ formatCurrency(order.total) }}
+      </div>
+      <div class="order-actions">
+        @if (order.status === 'pending') {
+          <button class="action-btn accept-btn" (click)="onAcceptOrder()" type="button">
+            Accept
+          </button>
+          <button class="action-btn cancel-btn" (click)="onCancelOrder()" type="button">
+            Cancel
+          </button>
+        }
+        <button class="action-btn clear-btn" (click)="onClearOrder()" type="button">
+          Clear
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Status Badge -->
+  <div class="order-status-badge" [ngClass]="'status-' + (order.status || 'pending')">
+    {{ (order.status || 'pending') | titlecase }}
+  </div>
+
+  <!-- Products Table -->
+  <div class="products-table-wrapper">
+    <table class="products-table">
+      <thead>
+        <tr>
+          <th>Product ID</th>
+          <th>Item</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of order.items; track $index; let idx = $index) {
+          <tr class="table-row" [class.even]="idx % 2 === 0">
+            <td class="product-id-cell">{{ item.productId || '—' }}</td>
+            <td class="item-cell">
+              <img
+                [src]="normalizeImage(item.image)"
+                [alt]="item.name"
+                (error)="onImageError($event)"
+                class="item-image"
+              />
+              <span class="item-name">{{ item.name || 'Product' }}</span>
+            </td>
+            <td class="price-cell">{{ formatCurrency(item.price) }}</td>
+            <td class="quantity-cell">{{ item.quantity || 1 }}</td>
+            <td class="total-cell">{{ formatCurrency(getItemTotal(item)) }}</td>
+            <td class="status-cell">
+              <span
+                class="item-status-badge"
+                [ngClass]="'status-' + (item.status || 'pending')"
+              >
+                {{ (item.status || 'pending') | titlecase }}
+              </span>
+            </td>
+            <td class="actions-cell">
+              @if ((item.status || 'pending') === 'pending') {
+                <div class="item-actions">
+                  <button
+                    class="item-action-btn accept-item-btn"
+                    (click)="onAcceptItem(idx)"
+                    type="button"
+                    title="Accept item"
+                  >
+                    ✓
+                  </button>
+                  <button
+                    class="item-action-btn cancel-item-btn"
+                    (click)="onCancelItem(idx)"
+                    type="button"
+                    title="Cancel item"
+                  >
+                    ✕
+                  </button>
+                </div>
+              } @else {
+                <span class="no-actions">—</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+

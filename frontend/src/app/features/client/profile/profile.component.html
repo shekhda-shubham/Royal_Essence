@@ -1,0 +1,31 @@
+@if (user; as currentUser) {
+  <div class="profile-page">
+    <div class="profile-card">
+      <div class="profile-card__avatar" aria-hidden="true">
+        <span class="profile-card__initial">{{ getAvatarInitial(currentUser) }}</span>
+      </div>
+      <h1 class="profile-card__title">Your Profile</h1>
+      <div class="profile-card__divider"></div>
+      <div class="profile-info">
+        <div class="profile-info__row">
+          <span class="profile-info__label">Name</span>
+          <span class="profile-info__value">{{ currentUser.name || '—' }}</span>
+        </div>
+        <div class="profile-info__row">
+          <span class="profile-info__label">Email</span>
+          <span class="profile-info__value">{{ currentUser.email }}</span>
+        </div>
+        <div class="profile-info__row">
+          <span class="profile-info__label">Role</span>
+          <span class="profile-info__value">{{ currentUser.isAdmin ? 'Admin' : 'Customer' }}</span>
+        </div>
+      </div>
+      <div class="profile-actions">
+        <button type="button" (click)="router.navigate(['/'])" class="profile-btn profile-btn--back">Back Home</button>
+        <button type="button" (click)="router.navigate(['/contact'])" class="profile-btn profile-btn--support">Support</button>
+        <button type="button" (click)="onLogout()" class="profile-btn profile-btn--logout">Logout</button>
+      </div>
+    </div>
+  </div>
+}
+

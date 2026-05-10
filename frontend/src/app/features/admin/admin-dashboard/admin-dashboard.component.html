@@ -1,0 +1,978 @@
+<div class="admin-dashboard">
+  <aside class="sidebar">
+    <h3>Admin Panel</h3>
+    <nav>
+      <button [class.active]="activeTab() === 'dashboard'" (click)="setActiveTab('dashboard')">Dashboard</button>
+      <button [class.active]="activeTab() === 'orders'" (click)="setActiveTab('orders')">Orders</button>
+      <button
+        [class.active]="activeTab() === 'products' && productViewMode() === 'add'"
+        (click)="setActiveTab('products'); setProductViewMode('add')"
+      >
+        Add Product
+      </button>
+      <button
+        [class.active]="activeTab() === 'products' && productViewMode() === 'list'"
+        (click)="setActiveTab('products'); setProductViewMode('list')"
+      >
+        View Products
+      </button>
+      <button [class.active]="activeTab() === 'admin'" (click)="setActiveTab('admin')">Admins</button>
+      <button [class.active]="activeTab() === 'customer'" (click)="setActiveTab('customer')">Customers</button>
+      <button [class.active]="activeTab() === 'categories'" (click)="setActiveTab('categories')">Categories</button>
+      <button [class.active]="activeTab() === 'support'" (click)="setActiveTab('support')">Support</button>
+      <button (click)="logout()" class="logout-btn">Logout</button>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    @if (toast()) {
+      <div class="toast" [class.success]="toast()?.type === 'success'" [class.error]="toast()?.type === 'error'">
+        {{ toast()?.message }}
+      </div>
+    }
+
+    @if (activeTab() === 'dashboard') {
+      <div class="dashboard">
+        <!-- Premium Header Section -->
+        <div class="dashboard-luxury-header">
+          <h1 class="dashboard-luxury-title">Dashboard</h1>
+          <div class="dashboard-glow-underline"></div>
+        </div>
+
+        @if (loading()) {
+          <div class="dashboard-loading-state">
+            <div class="loading-spinner"></div>
+            <p>Loading...</p>
+          </div>
+        } @else {
+          <div class="stats-grid">
+            <!-- Orders -->
+            <div
+              class="stat-card"
+              role="button"
+              tabindex="0"
+              (click)="setActiveTab('orders')"
+              (keydown.enter)="setActiveTab('orders')"
+            >
+              <div class="stat-card-header">
+                <h3 class="stat-card-title">Orders</h3>
+                <span class="stat-card-value stat-card-value--purple">
+                  {{ counts().orders }}
+                </span>
+              </div>
+              <p class="stat-card-description">Click to manage orders</p>
+            </div>
+
+            <!-- Add Product -->
+            <div
+              class="stat-card stat-card--add-product"
+              role="link"
+              tabindex="0"
+              routerLink="/admin/add-product"
+            >
+              <div class="stat-card-header">
+                <h3 class="stat-card-title">ADD PRODUCT</h3>
+                <span class="stat-card-icon-plus" aria-hidden="true">+</span>
+              </div>
+              <p class="stat-card-description">Click to add a new product</p>
+            </div>
+
+            <!-- View Products -->
+            <div
+              class="stat-card"
+              role="button"
+              tabindex="0"
+              (click)="setActiveTab('products'); setProductViewMode('list')"
+              (keydown.enter)="setActiveTab('products'); setProductViewMode('list')"
+            >
+              <div class="stat-card-header">
+                <h3 class="stat-card-title">View Products</h3>
+                <span class="stat-card-value stat-card-value--blue">
+                  {{ counts().products }}
+                </span>
+              </div>
+              <p class="stat-card-description">Click to manage products</p>
+            </div>
+
+            <!-- Admins -->
+            <div
+              class="stat-card"
+              role="button"
+              tabindex="0"
+              (click)="setActiveTab('admin')"
+              (keydown.enter)="setActiveTab('admin')"
+            >
+              <div class="stat-card-header">
+                <h3 class="stat-card-title">Admins</h3>
+                <span class="stat-card-value stat-card-value--green">
+                  {{ counts().admins }}
+                </span>
+              </div>
+              <p class="stat-card-description">Click to manage admins</p>
+            </div>
+
+            <!-- Customers -->
+            <div
+              class="stat-card"
+              role="button"
+              tabindex="0"
+              (click)="setActiveTab('customer')"
+              (keydown.enter)="setActiveTab('customer')"
+            >
+              <div class="stat-card-header">
+                <h3 class="stat-card-title">Customers</h3>
+                <span class="stat-card-value stat-card-value--orange">
+                  {{ counts().customers }}
+                </span>
+              </div>
+              <p class="stat-card-description">Click to manage customers</p>
+            </div>
+
+            <!-- Categories -->
+            <div
+              class="stat-card"
+              role="button"
+              tabindex="0"
+              (click)="setActiveTab('categories')"
+              (keydown.enter)="setActiveTab('categories')"
+            >
+              <div class="stat-card-header">
+                <h3 class="stat-card-title">Categories</h3>
+                <span class="stat-card-value stat-card-value--cyan">
+                  {{ counts().categories }}
+                </span>
+              </div>
+              <p class="stat-card-description">Click to manage categories</p>
+            </div>
+
+            <!-- Support -->
+            <div
+              class="stat-card"
+              role="button"
+              tabindex="0"
+              (click)="setActiveTab('support')"
+              (keydown.enter)="setActiveTab('support')"
+            >
+              <div class="stat-card-header">
+                <h3 class="stat-card-title">Support</h3>
+                <span class="stat-card-value stat-card-value--pink">
+                  {{ counts().support }}
+                </span>
+              </div>
+              <p class="stat-card-description">Click to manage support</p>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    @if (activeTab() === 'orders') {
+      <div class="manage-orders-panel">
+        <!-- Premium Header Section -->
+        <div class="orders-luxury-header">
+          <h1 class="orders-luxury-title">Orders</h1>
+          <div class="orders-glow-underline"></div>
+        </div>
+        
+        @if (loading()) {
+          <div class="orders-loading-state">
+            <div class="loading-spinner"></div>
+            <p>Loading orders...</p>
+          </div>
+        } @else if (orders().length === 0) {
+          <div class="orders-empty-state">
+            <p>No orders yet.</p>
+          </div>
+        } @else {
+          <div class="orders-accordion">
+            @for (order of orders(); track order._id) {
+              <div class="order-accordion-card" [class.expanded]="isOrderExpanded(order._id)">
+                <!-- Order Header (Always Visible) -->
+                <div 
+                  class="order-card-header" 
+                  (click)="toggleOrderExpanded(order._id)"
+                  role="button"
+                  [attr.aria-expanded]="isOrderExpanded(order._id)"
+                >
+                  <div class="order-header-content">
+                    <div class="order-header-left">
+                      <div class="order-id">Order #{{ order._id.slice(-8).toUpperCase() }}</div>
+                      <div class="order-customer-info">
+                        <span class="customer-name">{{ order.userName || 'Guest' }}</span>
+                        <span class="customer-email">{{ order.userEmail || '—' }}</span>
+                      </div>
+                      <div class="order-date">{{ formatDate(order.createdAt) }}</div>
+                    </div>
+                    <div class="order-header-right">
+                      <div class="order-total">{{ formatCurrency(order.total) }}</div>
+                      <button 
+                        class="clear-order-btn"
+                        (click)="clearOrder(order._id); $event.stopPropagation()"
+                        type="button"
+                        title="Remove order"
+                      >
+                        Clear
+                      </button>
+                    </div>
+                  </div>
+                  <div class="expand-icon" [class.expanded]="isOrderExpanded(order._id)">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                      <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Order Details (Expandable) -->
+                <div class="order-card-body" [class.expanded]="isOrderExpanded(order._id)">
+                  <div class="order-items-table">
+                    <table class="items-table">
+                      <thead>
+                        <tr>
+                          <th>Product ID</th>
+                          <th>Image</th>
+                          <th>Item Name</th>
+                          <th>Price</th>
+                          <th>Quantity</th>
+                          <th>Item Total</th>
+                          <th>Status</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (item of order.items; track $index; let idx = $index) {
+                          <tr class="item-row" [class.even]="idx % 2 === 0">
+                            <td class="product-id-cell">{{ item.productId || '—' }}</td>
+                            <td class="image-cell">
+                              <img 
+                                [src]="normalizeImage(item.image)" 
+                                [alt]="item.name"
+                                (error)="onImageError($event)"
+                                class="item-thumbnail"
+                              />
+                            </td>
+                            <td class="item-name-cell">{{ item.name || 'Product' }}</td>
+                            <td class="price-cell">{{ formatCurrency(item.price) }}</td>
+                            <td class="quantity-cell">{{ item.quantity || 1 }}</td>
+                            <td class="item-total-cell">{{ formatCurrency((item.price || 0) * (item.quantity || 1)) }}</td>
+                            <td class="status-cell">
+                              <span 
+                                class="item-status-badge" 
+                                [ngClass]="'status-' + (item.status || 'pending')"
+                              >
+                                {{ (item.status || 'pending') | titlecase }}
+                              </span>
+                            </td>
+                            <td class="actions-cell">
+                              @if ((item.status || 'pending') === 'pending') {
+                                <div class="item-actions">
+                                  <button 
+                                    class="action-btn accept-btn"
+                                    (click)="updateOrderItemStatus(order, idx, 'accepted')"
+                                    type="button"
+                                  >
+                                    Accept
+                                  </button>
+                                  <button 
+                                    class="action-btn cancel-btn"
+                                    (click)="updateOrderItemStatus(order, idx, 'cancelled')"
+                                    type="button"
+                                  >
+                                    Cancel
+                                  </button>
+                                </div>
+                              } @else {
+                                <span class="no-actions">—</span>
+                              }
+                            </td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (activeTab() === 'products') {
+      <div class="products-panel" [class.products-panel--add]="productViewMode() === 'add'" [class.products-panel--list]="productViewMode() === 'list'">
+        @if (productViewMode() === 'add') {
+          <!-- Premium Header Section for Add Product -->
+          <div class="add-product-luxury-header">
+            <h1 class="add-product-luxury-title">Add Product</h1>
+            <div class="add-product-glow-underline"></div>
+          </div>
+
+          <div class="add-product-layout">
+            <div class="add-product-form">
+              <h3 class="add-product-form-title">New Product</h3>
+              <form [formGroup]="productForm" (ngSubmit)="onSubmitProduct()">
+                <label>
+                  <span>Product name</span>
+                  <input formControlName="name" placeholder="e.g., Ocean Blue EDP" />
+                </label>
+
+                <label>
+                  <span>Price (INR)</span>
+                  <input formControlName="price" type="number" min="200" step="1" placeholder="e.g., 499.00" />
+                  @if (productForm.get('price')?.hasError('min') && productForm.get('price')?.touched) {
+                    <div class="file-upload-error">Minimum price must be ₹200.</div>
+                  }
+                </label>
+
+                <label>
+                  <span>Product Image</span>
+                  <div class="file-upload-container">
+                    <input 
+                      type="file" 
+                      accept="image/*"
+                      (change)="onFileSelected($event)"
+                      hidden
+                      #fileInput
+                      id="product-image-upload"
+                    />
+                    <button 
+                      type="button" 
+                      class="file-upload-btn"
+                      (click)="fileInput.click()"
+                    >
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="margin-right: 8px;">
+                        <path d="M10 2L12.5 6.5H17.5L14 10L17.5 13.5H12.5L10 18L7.5 13.5H2.5L6 10L2.5 6.5H7.5L10 2Z" fill="currentColor"/>
+                      </svg>
+                      Choose Image
+                    </button>
+                    @if (selectedFileName()) {
+                      <div class="file-name-display">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-right: 6px;">
+                          <path d="M10 2H4C3.44772 2 3 2.44772 3 3V13C3 13.5523 3.44772 14 4 14H12C12.5523 14 13 13.5523 13 13V5L10 2Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                          <path d="M10 2V5H13" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        {{ selectedFileName() }}
+                      </div>
+                    }
+                    @if (fileUploadError()) {
+                      <div class="file-upload-error">{{ fileUploadError() }}</div>
+                    }
+                  </div>
+                </label>
+
+                <label>
+                  <span>Category</span>
+                  <select formControlName="category">
+                    <option value="">Select category</option>
+                    @for (category of categories(); track category._id) {
+                      <option [value]="category.name">{{ category.name }}</option>
+                    }
+                  </select>
+                </label>
+
+                <label>
+                  <span>Description</span>
+                  <textarea formControlName="description" rows="3" placeholder="Short, evocative description"></textarea>
+                </label>
+
+                <button type="submit" [disabled]="submitting()">Create product</button>
+              </form>
+            </div>
+
+            <div class="product-preview-card">
+              <h3 class="preview-card-title">Live Preview</h3>
+              <div class="product-preview-image">
+                @if (imagePreview()) {
+                  <img [src]="imagePreview()" alt="Product preview" class="preview-image" />
+                } @else {
+                  <span>Image preview</span>
+                }
+              </div>
+              <div class="product-preview-meta">
+                <div class="preview-name">
+                  {{ productForm.get('name')?.value || 'Product name' }}
+                </div>
+                <div class="preview-price">
+                  {{ productForm.get('price')?.value || 0 | currency:'INR':'symbol':'1.0-2' }}
+                </div>
+                <div class="preview-description">
+                  {{ productForm.get('description')?.value || 'Enter a description to see it here.' }}
+                </div>
+              </div>
+            </div>
+          </div>
+        } @else {
+          <div class="products-luxury-container">
+            <!-- Premium Header Section -->
+            <div class="products-luxury-header">
+              <h1 class="products-luxury-title">Products</h1>
+              <p class="products-luxury-subtitle">Showing {{ products().length || 0 }} products</p>
+              <div class="glow-underline"></div>
+            </div>
+          
+          @if (loading()) {
+              <div class="loading-state">
+                <div class="loading-spinner"></div>
+            <p>Loading products...</p>
+              </div>
+            } @else if (!products() || products().length === 0) {
+              <div class="empty-state">
+                <p>No products yet.</p>
+              </div>
+          } @else {
+              <div class="products-luxury-grid">
+                @for (product of products(); track product?._id || $index) {
+                  @if (product) {
+                    <div class="product-luxury-card" (click)="openProductDetails(product)">
+                      <!-- Image Section -->
+                      <div class="product-luxury-image-container">
+                        <img 
+                          [src]="normalizeImage(product?.image)" 
+                          [alt]="product?.name || 'Product'" 
+                          (error)="onImageError($event)"
+                          class="product-luxury-image"
+                        />
+                        <div class="price-luxury-badge">
+                          {{ formatCurrency(product?.price || 0) }}
+                        </div>
+                      </div>
+
+                      <!-- Card Body -->
+                      <div class="product-luxury-body">
+                        <h3 class="product-luxury-name">{{ product?.name || 'Unnamed Product' }}</h3>
+                        <p class="product-luxury-description">
+                          {{ product?.description || 'No description available' }}
+                        </p>
+
+                        <!-- Meta Tags Section -->
+                        <div class="product-luxury-meta">
+                          @if (product?._id) {
+                            <span class="meta-luxury-tag meta-id">
+                              ID: {{ product._id.substring(0, 8) }}...
+                            </span>
+                          }
+                          @if (product?.createdAt) {
+                            <span class="meta-luxury-tag meta-date">
+                              {{ product.createdAt | date:'shortDate' }}
+                            </span>
+                          }
+                          @if (product?.category) {
+                            <span class="meta-luxury-tag meta-category">
+                              {{ product.category }}
+                            </span>
+                          }
+                  <span 
+                            class="meta-luxury-tag meta-status"
+                            [ngClass]="isProductActive(product) ? 'status-active' : 'status-inactive'"
+                  >
+                    {{ getProductStatusText(product) }}
+                  </span>
+                        </div>
+                      </div>
+
+                      <!-- Action Area -->
+                      <div class="product-luxury-actions">
+                        <button 
+                          class="luxury-btn luxury-btn-primary"
+                          (click)="openProductDetails(product); $event.stopPropagation()"
+                        >
+                          View Details
+                        </button>
+                        <button 
+                          class="luxury-btn"
+                          [ngClass]="isProductActive(product) ? 'luxury-btn-danger' : 'luxury-btn-success'"
+                          (click)="toggleProductActive(product); $event.stopPropagation()"
+                        >
+                    {{ isProductActive(product) ? 'Deactivate' : 'Activate' }}
+                  </button>
+                </div>
+            </div>
+          }
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <div
+      class="product-modal-backdrop"
+      *ngIf="selectedProduct() as prod"
+      (click)="closeModal()"
+    >
+      <div class="product-modal" (click)="$event.stopPropagation()">
+        <button type="button" class="modal-close-btn" (click)="closeModal()" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M13.5 4.5L4.5 13.5M4.5 4.5L13.5 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <form
+          [formGroup]="editProductForm"
+          (ngSubmit)="updateProduct()"
+          class="product-modal-form"
+        >
+          <div class="product-modal-content">
+            <!-- LEFT: Image + Replace Image -->
+            <div class="modal-left-column">
+              <div class="product-image-container">
+                <img
+                  [src]="editImagePreview() || normalizeImage(prod.image) || fallbackImg"
+                  [alt]="prod.name"
+                  (error)="onImageError($event)"
+                  class="product-image"
+                />
+              </div>
+
+              <div class="replace-image-section">
+                <p class="replace-label">Replace Image</p>
+                <input
+                  #editFileInput
+                  type="file"
+                  class="replace-file-input"
+                  formControlName="imageFile"
+                  accept="image/png, image/jpeg, image/webp"
+                  (change)="onEditFileSelected($event)"
+                />
+              </div>
+            </div>
+
+            <!-- RIGHT: Form + Info -->
+            <div class="modal-right-column">
+              <div class="right-top">
+                <div class="form-group">
+                  <label class="form-label">Product Name</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="name"
+                    placeholder="Enter product name"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Price (INR)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    formControlName="price"
+                    min="200"
+                    step="1"
+                    placeholder="0.00"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Category</label>
+                  <select class="form-control form-select" formControlName="category">
+                    <option value="">Select category</option>
+                    @for (category of categories(); track category._id) {
+                      <option [value]="category.name">{{ category.name }}</option>
+                    }
+                  </select>
+                </div>
+
+                  <div class="form-group">
+                  <label class="form-label">Description</label>
+                  <textarea
+                    class="form-control form-textarea"
+                    formControlName="description"
+                    rows="3"
+                    placeholder="Enter product description"
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="right-middle">
+                <section class="product-meta-card" aria-label="Product information">
+                  <div class="product-meta-grid">
+                    <div class="product-meta-item">
+                      <span class="product-meta-label">Product ID</span>
+                      <span class="product-meta-value product-meta-id" [title]="prod._id">{{ prod._id }}</span>
+                    </div>
+                    <div class="product-meta-item">
+                      <span class="product-meta-label">Status</span>
+                      <span
+                        class="product-meta-status-badge"
+                        [class.is-active]="isProductActive(prod)"
+                        [class.is-inactive]="!isProductActive(prod)"
+                      >
+                        {{ getProductStatusText(prod) }}
+                      </span>
+                    </div>
+                    <div class="product-meta-item">
+                      <span class="product-meta-label">Created</span>
+                      <span class="product-meta-value product-meta-date">{{ formatDate(prod.createdAt) }}</span>
+                    </div>
+                    <div class="product-meta-item">
+                      <span class="product-meta-label">Updated</span>
+                      <span class="product-meta-value product-meta-date">{{ formatDate(prod.updatedAt) }}</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <div class="right-bottom">
+                <div class="modal-actions">
+                  <button
+                    type="button"
+                    class="btn-modal btn-update"
+                    (click)="updateProduct()"
+                    [disabled]="submitting() || !!editFileUploadError()"
+                  >
+                    <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Update Product</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn-modal btn-deactivate"
+                    (click)="deactivateProduct()"
+                    [disabled]="submitting()"
+                  >
+                    @if (isProductActive(prod)) {
+                      <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                      </svg>
+                    } @else {
+                      <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                      </svg>
+                    }
+                    <span>{{ isProductActive(prod) ? 'Deactivate' : 'Activate' }}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn-modal btn-delete-product"
+                    (click)="deleteProduct()"
+                    [disabled]="submitting()"
+                    aria-label="Delete product"
+                  >
+                    <svg class="delete-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                      <line x1="10" y1="11" x2="10" y2="17"/>
+                      <line x1="14" y1="11" x2="14" y2="17"/>
+                    </svg>
+                    <span>Delete</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    @if (activeTab() === 'admin') {
+      <div class="admin-luxury-panel">
+        <!-- Premium Header Section -->
+        <div class="admin-luxury-header">
+          <h1 class="admin-luxury-title">Admins</h1>
+          <div class="admin-glow-underline"></div>
+        </div>
+
+        <!-- Centered Admin List Card -->
+        <div class="admin-luxury-container">
+          <div class="admin-luxury-list-card">
+        @if (loading()) {
+              <div class="admin-loading-state">
+                <div class="loading-spinner"></div>
+          <p>Loading admins...</p>
+              </div>
+            } @else if (!admins() || admins().length === 0) {
+              <div class="admin-empty-state">
+                <p>No admins found.</p>
+              </div>
+        } @else {
+              <div class="admin-luxury-list">
+            @for (admin of admins(); track admin._id) {
+                  <div class="admin-luxury-row">
+                    <div class="admin-row-left">
+                      <div class="admin-email">{{ admin.email }}</div>
+                      <div class="admin-role-text">Administrator</div>
+                    </div>
+                    <div class="admin-row-right">
+                      <div class="admin-date">
+                        @if (admin.createdAt) {
+                          {{ admin.createdAt | date:'shortDate' }}
+                        } @else {
+                          —
+                        }
+                      </div>
+                      <span class="role-badge">ADMIN</span>
+                    </div>
+              </div>
+            }
+          </div>
+        }
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (activeTab() === 'customer') {
+      <div class="customers-panel">
+        <!-- Premium Header Section -->
+        <div class="customers-luxury-header">
+          <h1 class="customers-luxury-title">Customers</h1>
+          <div class="customers-glow-underline"></div>
+        </div>
+
+        @if (loading()) {
+          <div class="customers-loading-state">
+            <div class="loading-spinner"></div>
+          <p>Loading customers...</p>
+          </div>
+        } @else {
+          <div class="customers-split-layout">
+            <!-- LEFT: Customer List -->
+            <div class="customers-list-card">
+              <h3 class="card-title">Customer</h3>
+              <div class="customers-table-wrapper">
+                <table class="customers-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Since</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+            @for (customer of customers(); track customer._id) {
+                      <tr
+                        class="customer-row"
+                        [class.selected]="selectedCustomer()?._id === customer._id"
+                        (click)="selectCustomer(customer)"
+                      >
+                        <td class="customer-name-cell">{{ customer.name || customer.email }}</td>
+                        <td class="customer-since-cell">{{ formatDate(customer.createdAt) }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- RIGHT: Customer Details -->
+            <div class="customer-details-card">
+              <h3 class="card-title">Customer Details</h3>
+              @if (selectedCustomer(); as customer) {
+                <div class="customer-details-content">
+                  <div class="detail-item">
+                    <span class="detail-label">Email</span>
+                    <span class="detail-value">{{ customer.email }}</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="detail-label">Name</span>
+                    <span class="detail-value">{{ customer.name || '—' }}</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="detail-label">Joined</span>
+                    <span class="detail-value">{{ formatDate(customer.createdAt) }}</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="detail-label">Updated</span>
+                    <span class="detail-value">{{ formatDate(customer.updatedAt) }}</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="detail-label">Status</span>
+                    <span
+                      class="status-badge"
+                      [class.active]="!customer.isBlocked"
+                      [class.blocked]="customer.isBlocked"
+                    >
+                      {{ customer.isBlocked ? 'Blocked' : 'Active' }}
+                    </span>
+                  </div>
+                @if (customer._id) {
+                    <div class="detail-actions">
+                  @if (customer.isBlocked) {
+                        <button
+                          class="action-btn unblock-btn"
+                          (click)="unblockCustomer(customer)"
+                        >
+                          Unblock
+                        </button>
+                  } @else {
+                        <button
+                          class="action-btn block-btn"
+                          (click)="blockCustomer(customer)"
+                        >
+                          Block
+                        </button>
+                }
+              </div>
+            }
+                </div>
+              } @else {
+                <div class="no-selection">
+                  <p>Select a customer to view details</p>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    @if (activeTab() === 'categories') {
+      <div class="categories-panel">
+        <!-- Premium Header Section -->
+        <div class="categories-luxury-header">
+          <h1 class="categories-luxury-title">Categories</h1>
+          <div class="categories-glow-underline"></div>
+        </div>
+
+        @if (loading()) {
+          <div class="categories-loading-state">
+            <div class="loading-spinner"></div>
+            <p>Loading categories...</p>
+          </div>
+        } @else {
+          <div class="categories-card">
+            <!-- Add Category Section -->
+            <div class="add-category-section">
+              <input
+                type="text"
+                class="category-input"
+                [(ngModel)]="newCategoryName"
+                (keyup.enter)="addCategory()"
+                placeholder="New category name"
+              />
+              <button
+                class="add-category-btn"
+                (click)="addCategory()"
+                [disabled]="submitting()"
+              >
+                Add Category
+              </button>
+            </div>
+
+            <!-- Categories Table -->
+            <div class="categories-table-wrapper">
+              <table class="categories-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>ID</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @if (categories().length === 0) {
+                    <tr>
+                      <td colspan="2" class="empty-state">No categories yet. Add one above.</td>
+                    </tr>
+                  } @else {
+            @for (category of categories(); track category._id) {
+                      <tr class="category-row">
+                        <td class="category-name-cell">{{ category.name }}</td>
+                        <td class="category-id-cell">{{ category._id }}</td>
+                      </tr>
+                    }
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    @if (activeTab() === 'support') {
+      <div class="support-panel">
+        <!-- Premium Header Section -->
+        <div class="support-luxury-header">
+          <h1 class="support-luxury-title">Support</h1>
+          <div class="support-glow-underline"></div>
+        </div>
+
+        @if (loading()) {
+          <div class="support-loading-state">
+            <div class="loading-spinner"></div>
+            <p>Loading tickets...</p>
+          </div>
+        } @else {
+          <div class="support-card">
+            <!-- Card Header -->
+            <div class="support-card-header">
+              <span class="support-label">Customer Support</span>
+              <button
+                class="clear-all-btn"
+                (click)="clearAllTickets()"
+                [disabled]="supportTickets().length === 0 || submitting()"
+              >
+                Clear All
+              </button>
+            </div>
+
+            <!-- Support Table -->
+            <div class="support-table-wrapper">
+              <table class="support-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Message</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @if (supportTickets().length === 0) {
+                    <tr>
+                      <td colspan="3" class="empty-state">No support tickets yet.</td>
+                    </tr>
+                  } @else {
+            @for (ticket of supportTickets(); track ticket._id) {
+                      <tr class="support-row">
+                        <td class="user-cell">
+                          <div class="user-info">
+                            <span class="user-name">{{ ticket.userName || 'Guest' }}</span>
+                            <span class="user-email">{{ ticket.userEmail || '—' }}</span>
+                </div>
+                        </td>
+                        <td class="message-cell">{{ ticket.message }}</td>
+                        <td class="status-cell">
+                          <div class="status-actions">
+                            @if (!ticket.status) {
+                              <button
+                                class="btn-solve"
+                                (click)="solveMessage(ticket)">
+                                Solved
+                              </button>
+                              <button
+                                class="btn-not-solve"
+                                (click)="markNotSolved(ticket)">
+                                Not Solved
+                              </button>
+                            }
+
+                            @if (ticket.status === 'solved') {
+                              <span class="badge badge-success">
+                                SOLVED
+                              </span>
+                            }
+
+                            @if (ticket.status === 'not_solved') {
+                              <span class="badge badge-danger">
+                                NOT SOLVED
+                              </span>
+                            }
+                          </div>
+                        </td>
+                      </tr>
+                    }
+                  }
+                </tbody>
+              </table>
+                </div>
+          </div>
+        }
+      </div>
+    }
+  </main>
+</div>
+

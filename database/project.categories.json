@@ -1,0 +1,39 @@
+[{
+  "_id": {
+    "$oid": "690f2a37fab43d213ccb94a7"
+  },
+  "name": "perfume",
+  "__v": 0,
+  "createdAt": {
+    "$date": "2025-11-08T11:32:07.100Z"
+  },
+  "updatedAt": {
+    "$date": "2025-11-08T11:32:07.100Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "690f2a37fab43d213ccb94a9"
+  },
+  "name": "Deodorant",
+  "__v": 0,
+  "createdAt": {
+    "$date": "2025-11-08T11:32:07.102Z"
+  },
+  "updatedAt": {
+    "$date": "2025-11-08T11:32:07.102Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "68d4faeb7df6d299a27c551f"
+  },
+  "name": "Body Spray",
+  "createdAt": {
+    "$date": "2025-09-25T08:18:51.058Z"
+  },
+  "updatedAt": {
+    "$date": "2025-09-25T08:18:51.058Z"
+  },
+  "__v": 0
+}]

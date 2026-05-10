@@ -1,0 +1,74 @@
+<div class="orders-page">
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="loading-spinner"></div>
+      <p>Loading orders...</p>
+    </div>
+  } @else if (error()) {
+    <div class="error-banner">{{ error() }}</div>
+  } @else if (orders().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon"></div>
+      <h2 class="empty-title">You haven't placed any orders yet.</h2>
+      <p class="empty-subtitle">Start shopping to see your orders here.</p>
+      <button (click)="router.navigate(['/'])" class="back-to-shopping-button">Back to shopping</button>
+    </div>
+  } @else {
+    <div class="orders-list">
+      @for (order of orders(); track order._id || $index) {
+        <div class="order-card">
+            <div class="order-header">
+            <div class="order-header-left">
+                <div class="order-id">Order #{{ order._id.slice(-8).toUpperCase() }}</div>
+                <div class="order-date">{{ order.createdAt | date:'medium' }}</div>
+              </div>
+            <div class="order-header-right">
+              <div class="order-total">₹{{ order.total.toFixed(2) }}</div>
+            </div>
+          </div>
+          <div class="order-items">
+            <div class="items-header">
+              <div class="header-cell">Product</div>
+              <div class="header-cell text-right">Price</div>
+              <div class="header-cell text-center">Quantity</div>
+              <div class="header-cell text-right">Total</div>
+              <div class="header-cell text-center">Status</div>
+            </div>
+            @for (item of order.items; track $index) {
+              <div class="item-row" [class.even]="$even">
+                <div class="item-cell item-cell-product item-name">
+                  <div class="product-id">
+                    {{ item.productId ? (item.productId | slice:0:8) + '...' : '—' }}
+                  </div>
+
+                  <div class="product-info">
+                    @if (item.image) {
+                      <img
+                        class="product-img"
+                        [src]="normalizeImage(item.image)"
+                        [alt]="item.name"
+                        (error)="onImageError($event)"
+                      />
+                    } @else {
+                      <div class="no-image">No image</div>
+                    }
+                    <span class="product-name">{{ item.name || 'Product' }}</span>
+                  </div>
+                </div>
+                <div class="item-cell price-cell text-right">₹{{ item.price.toFixed(2) }}</div>
+                <div class="item-cell quantity-cell text-center">{{ item.quantity || 1 }}</div>
+                <div class="item-cell item-total text-right">₹{{ ((item.price || 0) * (item.quantity || 1)).toFixed(2) }}</div>
+                <div class="item-cell status-cell text-center">
+                  <span class="status-badge" [ngClass]="'status-' + (item.status || 'pending')">
+                    {{ (item.status || 'pending') | titlecase }}
+                  </span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
+

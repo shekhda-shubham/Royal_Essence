@@ -1,0 +1,59 @@
+.p-4 {
+  padding: 1rem;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--obsidian-bg-primary);
+  color: var(--obsidian-text-primary);
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  scroll-behavior: smooth;
+}
+
+app-root {
+  display: block;
+  background: var(--obsidian-bg-primary);
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Premium Button Base Styles */
+button {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  border: none;
+}
+
+button:not(.luxury-button):not(.luxury-button-outline):not(.luxury-button-danger) {
+  background: var(--obsidian-bg-secondary);
+  color: var(--obsidian-text-primary);
+  border-radius: 12px;
+  border: 1px solid var(--obsidian-border);
+  padding: 10px 20px;
+}
+
+button:hover:not(:disabled):not(.luxury-button):not(.luxury-button-outline):not(.luxury-button-danger) {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: rgba(212, 175, 55, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--obsidian-shadow);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+

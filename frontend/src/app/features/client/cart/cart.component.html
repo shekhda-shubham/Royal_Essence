@@ -1,0 +1,76 @@
+<div class="cart-page">
+  @if (cart().length === 0) {
+    <div class="empty-cart">
+      <div class="empty-cart-visual">
+        <div class="empty-cart-glow"></div>
+        <div class="empty-cart-icon"></div>
+      </div>
+      <h2 class="empty-cart-title">Your cart is empty.</h2>
+      <p class="empty-cart-subtitle">
+        Discover our signature Royal Essence fragrances and begin your collection.
+      </p>
+      <button type="button" class="empty-cart-button" (click)="router.navigate(['/'])">
+        Back to shopping
+      </button>
+    </div>
+  } @else {
+    <div class="cart-layout">
+      <div class="cart-card">
+        <div class="cart-header">Your Cart</div>
+        <div class="cart-items">
+          @for (item of cart(); track item.id || item._id || $index) {
+            <div class="cart-row">
+              <img class="cart-img" [src]="item.image" [alt]="item.name" />
+              <div class="cart-item-info">
+              <div class="cart-title">{{ item.name }}</div>
+                <div class="cart-price-info">
+                  <span class="unit-price">₹{{ item.price.toFixed(2) }}</span>
+                </div>
+                <div class="quantity-section">
+                  <span class="qty-label">Qty:</span>
+              <div class="qty">
+                <button (click)="decreaseQty(item.id)">-</button>
+                <span>{{ item.quantity }}</span>
+                <button (click)="increaseQty(item.id)">+</button>
+                  </div>
+                </div>
+                <div class="item-total">
+                  <span class="item-total-label">Item Total:</span>
+                  <span class="item-total-price">₹{{ (item.price * item.quantity).toFixed(2) }}</span>
+                </div>
+              </div>
+              <button class="remove-btn" (click)="removeFromCart(item.id)">Remove</button>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <h3 class="summary-title">Order Summary</h3>
+        <div class="summary-divider"></div>
+        <div class="summary-rows">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>₹{{ totalPrice().toFixed(2) }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span>Free</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Total</span>
+            <span>₹{{ totalPrice().toFixed(2) }}</span>
+          </div>
+        </div>
+        <div class="summary-actions">
+          <button class="checkout checkout-btn" (click)="proceedToCheckout()">
+            PROCEED TO CHECKOUT
+          </button>
+          <button class="clear" (click)="clearCart()">Clear Cart</button>
+          <button class="clear" (click)="router.navigate(['/'])" type="button">Back to shopping</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+

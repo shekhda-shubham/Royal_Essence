@@ -1,0 +1,57 @@
+<nav class="navbar">
+  @if (isAdminRoute()) {
+    <span class="navbar-logo" aria-label="Royal Essence">ROYAL ESSENCE</span>
+  } @else {
+    <a routerLink="/" class="navbar-logo">ROYAL ESSENCE</a>
+  }
+  
+  @if (!isAdminRoute()) {
+    <div class="navbar-links">
+      <a routerLink="/" class="navbar-link">Home</a>
+      <a 
+        routerLink="/cart"
+        class="navbar-link"
+        (click)="navigateToCart($event)"
+      >Cart</a>
+      @if (user()) {
+        <a routerLink="/orders" class="navbar-link">My Orders</a>
+      } @else {
+        <a routerLink="/login" class="navbar-link">Login</a>
+        <a routerLink="/register" class="navbar-link">Register</a>
+      }
+      <a routerLink="/contact" class="navbar-link">Customer Support</a>
+    </div>
+  }
+  
+  @if (!isAdminRoute()) {
+    <div class="navbar-profile">
+      <button type="button" class="icon-button search-button" (click)="onSearchClick()">
+        <span class="icon-search"></span>
+      </button>
+
+      @if (showSearch()) {
+        <input
+          type="text"
+          class="navbar-search-input"
+          placeholder="Search by product name..."
+          [value]="searchValue()"
+          (input)="onSearchInput($any($event.target).value)"
+        />
+      }
+
+      @if (user(); as currentUser) {
+        <div class="profile-chip" (click)="navigateToProfile()">
+          <div class="profile-avatar">{{ getUserInitial() }}</div>
+          <span>{{ getUserDisplayName() }}</span>
+        </div>
+        <button type="button" class="logout-btn" (click)="onLogout()">Logout</button>
+      } @else {
+        <div class="profile-chip" (click)="navigateToLogin()">
+          <div class="profile-avatar">?</div>
+          <span>Guest</span>
+        </div>
+      }
+    </div>
+  }
+</nav>
+

@@ -1,0 +1,97 @@
+<div class="register-page">
+  <div class="register-container">
+    <div class="left-section">
+      <h1>Create your account</h1>
+      <div class="divider"></div>
+      <p>Join ROYAL ESSENCE to explore curated fragrances and exclusive offers.</p>
+      <ul class="benefits-list">
+        <li>Fast checkout</li>
+        <li>Wishlists and order tracking</li>
+        <li>Early access to launches</li>
+      </ul>
+    </div>
+
+    <div class="form-section">
+      @if (serverError()) {
+        <div class="error-banner">
+          {{ serverError() }}
+        </div>
+      }
+      
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+        <div>
+          <label>Full name</label>
+          <input
+            type="text"
+            formControlName="name"
+            placeholder="e.g., Rahul Sharma"
+          />
+          @if (name?.invalid && name?.touched) {
+            <p class="error">{{ name?.errors?.['required'] ? 'Name is required.' : '' }}</p>
+          }
+        </div>
+
+        <div>
+          <label>Email</label>
+          <input
+            type="email"
+            formControlName="email"
+            placeholder="you@example.com"
+          />
+          @if (email?.invalid && email?.touched) {
+            <p class="error">
+              @if (email?.errors?.['email']) {
+                Invalid email format.
+              }
+            </p>
+          }
+        </div>
+
+        <div>
+          <label>Password</label>
+          <div class="password-field">
+            <input
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Password"
+            />
+            <button type="button" (click)="togglePasswordVisibility()" class="password-toggle">
+              {{ showPassword() ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+          @if (password?.invalid && password?.touched) {
+            <p class="error">
+              @if (password?.errors?.['required']) {
+                Password is required.
+              } @else if (password?.errors?.['minlength']) {
+                Password must be at least 6 characters.
+              }
+            </p>
+          }
+        </div>
+
+        <button type="submit" class="create-btn" [disabled]="submitting()">
+          @if (submitting()) {
+            <span class="btn-content">
+              <span class="spinner"></span>
+              <span>Creating account...</span>
+            </span>
+          } @else {
+            <span>Create account</span>
+          }
+        </button>
+
+        <div class="form-links">
+          Already have an account? 
+          <a href="/login" (click)="navigateToLogin(); $event.preventDefault()">Log in</a>
+        </div>
+        
+        <div class="form-links" style="margin-top: 8px;">
+          Need help? 
+          <a href="/contact" (click)="navigateToContact(); $event.preventDefault()">Customer Support</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+

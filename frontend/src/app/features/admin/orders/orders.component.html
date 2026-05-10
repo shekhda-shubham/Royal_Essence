@@ -1,0 +1,42 @@
+<div class="orders-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1 class="page-title">Manage Orders</h1>
+    <div class="title-divider"></div>
+  </div>
+
+  <!-- Loading State -->
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="luxury-spinner"></div>
+      <p>Loading orders...</p>
+    </div>
+  }
+
+  <!-- Empty State -->
+  @else if (orders().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">📦</div>
+      <h2>No Orders Yet</h2>
+      <p>Orders will appear here once customers place them.</p>
+    </div>
+  }
+
+  <!-- Orders List -->
+  @else {
+    <div class="orders-container">
+      @for (order of orders(); track order._id) {
+        <app-order-card
+          [order]="order"
+          (acceptOrder)="onAcceptOrder($event)"
+          (cancelOrder)="onCancelOrder($event)"
+          (clearOrder)="onClearOrder($event)"
+          (acceptItem)="onAcceptItem($event.orderId, $event.itemIndex)"
+          (cancelItem)="onCancelItem($event.orderId, $event.itemIndex)"
+        />
+      }
+    </div>
+  }
+</div>
+
+

@@ -1,0 +1,214 @@
+/**
+ * Luxury Toast Styles
+ * Premium notification component matching Aura Luxe design system
+ * Black + Gold luxury theme with glassmorphism
+ */
+
+.luxury-toast {
+  position: fixed;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  min-width: 320px;
+  max-width: 500px;
+  padding: 18px 24px;
+  border-radius: 16px;
+  background: rgba(20, 20, 20, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.7),
+    0 0 30px rgba(212, 175, 55, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  animation: slideDownFadeIn 0.4s ease-out;
+  font-family: 'Playfair Display', 'Cinzel', 'Inter', sans-serif;
+  position: relative;
+  overflow: hidden;
+
+  // Gold shimmer animation on appearance
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(212, 175, 55, 0.15),
+      transparent
+    );
+    animation: shimmer 1.5s ease-out;
+  }
+
+  &-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  &-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #D4AF37;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+  }
+
+  &-message {
+    color: #f5e6c8;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+    font-family: 'Playfair Display', 'Inter', sans-serif;
+  }
+
+  &-close {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 50%;
+    cursor: pointer;
+    color: rgba(245, 230, 200, 0.7);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    padding: 0;
+    position: relative;
+    z-index: 1;
+
+    &:hover {
+      color: #f5e6c8;
+      background: rgba(212, 175, 55, 0.2);
+      border-color: rgba(212, 175, 55, 0.5);
+      transform: scale(1.1);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  // Type-specific styling
+  &--success {
+    border-color: rgba(212, 175, 55, 0.5);
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.7),
+      0 0 35px rgba(212, 175, 55, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+    .luxury-toast-icon {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.15));
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+      color: #D4AF37;
+    }
+  }
+
+  &--error {
+    border-color: rgba(244, 67, 54, 0.4);
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.7),
+      0 0 30px rgba(244, 67, 54, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+    .luxury-toast-icon {
+      background: linear-gradient(135deg, rgba(244, 67, 54, 0.2), rgba(244, 67, 54, 0.1));
+      border-color: rgba(244, 67, 54, 0.4);
+      box-shadow: 0 0 15px rgba(244, 67, 54, 0.3);
+      color: #F44336;
+    }
+  }
+
+  &--info {
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.7),
+      0 0 30px rgba(212, 175, 55, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+    .luxury-toast-icon {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+      border-color: rgba(212, 175, 55, 0.4);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+      color: #D4AF37;
+    }
+  }
+}
+
+// Slide down and fade in animation
+@keyframes slideDownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+// Gold shimmer animation
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+// Responsive design
+@media (max-width: 640px) {
+  .luxury-toast {
+    top: 80px;
+    left: 16px;
+    right: 16px;
+    transform: none;
+    min-width: auto;
+    max-width: none;
+    padding: 16px 20px;
+    border-radius: 14px;
+
+    &-message {
+      font-size: 0.875rem;
+    }
+
+    &-icon {
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  @keyframes slideDownFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+

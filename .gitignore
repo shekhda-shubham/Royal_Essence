@@ -1,0 +1,13 @@
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+backend/.env
+
+*.zip
+
+frontend/start_out.log
+frontend/start_err.log
+*.log
+
+frontend/dist/
+frontend/.angular/
